@@ -1,0 +1,376 @@
+{
+  "generated": "2026-12-08",
+  "person": {
+    "name": "Jordan Tetzel",
+    "headline": "DevOps Lead / Release Manager",
+    "location": "Cleveland, OH",
+    "workPreference": "Remote",
+    "email": "jordantetzel@gmail.com",
+    "links": {
+      "github": "https://github.com/jmysterio",
+      "linkedin": "https://www.linkedin.com/in/jordan-tetzel/"
+    },
+    "summary": "DevOps consultant specializing in Salesforce CI/CD: GitHub Actions pipeline architecture, metadata management, Copado, and multi-workstream release management for federal programs."
+  },
+  "experience": [
+    {
+      "employer": "Acumen Solutions, a Salesforce company",
+      "role": "Technical Consultant - DevOps",
+      "start": "2019-05",
+      "end": "present",
+      "track": "it",
+      "highlights": [],
+      "engagements": [
+        {
+          "client": "Department of the Treasury (IRS CRM program)",
+          "role": "DevOps Lead / Release Manager",
+          "start": "2024-04",
+          "end": "present",
+          "priority": "normal",
+          "highlights": [
+            {
+              "text": "Architected and standardized the program's CI/CD pipeline on GitHub Actions with reusable workflows and composite actions, cutting YAML duplication and making deployments repeatable from local development through higher environments."
+            },
+            {
+              "text": "Served as a Shared Services DevOps Lead across seven workstreams (OCC, CT/GLS, Sustainment, TEGE, WO, TAS, APP)."
+            },
+            {
+              "text": "As shared-services DevOps lead, supported 200+ releases across 7 workstreams since 2024 (107 in 2025, 84 in 2026 to date), guiding release managers through building and deploying each one and enforcing deployment plans with Git hash, Deployment ID and manual-step documentation; includes OCC Release 3.4 and Hypercare releases ESAM R1.0.2 and ACMS R1.1.1."
+            },
+            {
+              "text": "Planned and executed large sandbox refreshes, including upgrading TP-Lab from Developer Pro to Partial Copy for EPZ Private Connect and OmniStudio security enforcement, and a TP-Fulldata Full Copy refresh covering SSO reconfiguration, MuleSoft reconnections, GitHub secret rotation and cross-team redeployments."
+            },
+            {
+              "text": "Wrote and published DevOps SOPs (Onboarding Setup, Retrieving Metadata, Git/Commit/Deploy), replacing one outdated document with three role-focused guides; leading a Release Manager Runbook covering change logs, manual steps, metrics and release planning."
+            },
+            {
+              "text": "Managed GitHub repository access across two org repositories, enforced Jira-to-branch traceability, verified approver Slack IDs across workstreams, and drove adoption of the GitKraken Git Foundations certification among release managers."
+            },
+            {
+              "text": "Introduced CI/CD metrics reporting from GitHub Actions workflow run data across all workstreams to meet IRS IT's weekly accomplishment reporting."
+            },
+            {
+              "text": "Led an OmniStudio two-phase deployment strategy and began onboarding new Agentforce/AI and Data Cloud workstreams."
+            }
+          ]
+        },
+        {
+          "client": "U.S. Department of State, Consular Affairs (Online Passport Renewal 2.0 MVP)",
+          "role": "DevOps Consultant",
+          "start": "2023-10",
+          "end": "2024-03",
+          "priority": "normal",
+          "highlights": [
+            {
+              "text": "Advised a partner vendor's team on build, deployment and release practices for the Department of State's online passport renewal MVP, and wrote incident reports on Jenkins build and deployment failures."
+            }
+          ]
+        },
+        {
+          "client": "Department of Energy, PNNL (Jefferson marketization and commercialization)",
+          "role": "DevOps Engineer",
+          "start": "2023-07",
+          "end": "2023-09",
+          "priority": "normal",
+          "highlights": [
+            {
+              "text": "Evaluated unlocked packages for distributing PNNL's Salesforce solution to other agency groups by packaging the codebase; found gaps with profiles, permission sets and setup effort, and recommended Salesforce DX source format (force-app) distribution instead, which the client adopted."
+            }
+          ]
+        },
+        {
+          "client": "TalkTalk (Wholesale Wave 1), UK",
+          "role": "DevOps SME",
+          "start": "2023-06",
+          "end": "2023-07",
+          "priority": "low",
+          "highlights": [
+            {
+              "text": "Assessed a UK client's Salesforce delivery process and flagged a single point of failure: one technical architect carrying design, build and DevOps; delivered process diagrams and DevOps and Agile best-practice recommendations."
+            }
+          ]
+        },
+        {
+          "client": "Department of Veterans Affairs (VECMS)",
+          "role": "Release Manager",
+          "start": "2020-08",
+          "end": "2023-05",
+          "priority": "normal",
+          "highlights": [
+            {
+              "text": "Implemented an Agile delivery schedule on the VAMS team that reduced hotfixes and moved releases from every six months to monthly."
+            },
+            {
+              "text": "Contributed to a DevOps remediation plan improving security, quality and delivery time across teams and multiple technology stacks beyond Salesforce."
+            },
+            {
+              "text": "Coordinated 50+ release managers through Slack and weekly meetings."
+            }
+          ]
+        },
+        {
+          "client": "AARP (DSO Registration; VTM LMS Planning and Implementation)",
+          "role": "Release Manager",
+          "start": "2020-07",
+          "end": "2020-10",
+          "priority": "normal",
+          "highlights": [
+            {
+              "text": "Ran deployments for two AARP Salesforce projects (DSO Registration, VTM LMS) using the Salesforce CLI."
+            }
+          ]
+        },
+        {
+          "client": "CSX (Sales and Service)",
+          "role": "Change Manager",
+          "start": "2020-04",
+          "end": "2020-05",
+          "priority": "normal",
+          "highlights": [
+            {
+              "text": "Filled an emergency change manager role, managing daily deployments to UAT and production."
+            }
+          ]
+        },
+        {
+          "client": "National Board of Medical Examiners (NBME)",
+          "role": "Release Manager / DevOps Engineer",
+          "start": "2019-08",
+          "end": "2021-12",
+          "priority": "normal",
+          "highlights": [
+            {
+              "text": "Sole release manager: ran the Bitbucket repository, Jenkins pipeline, back-deployment process and sandbox refresh schedule."
+            },
+            {
+              "text": "Established the client's DevOps process, trained their staff, and migrated the repository and Jenkins scripts to their servers."
+            }
+          ]
+        },
+        {
+          "client": "Ciena (ISF)",
+          "role": "Change Manager",
+          "start": "2019-06",
+          "end": "2019-08",
+          "priority": "normal",
+          "highlights": [
+            {
+              "text": "Used SFDX package structure and CLI to track changes from developers across time zones and Salesforce environments, then created pull requests to deliver the solution to production."
+            }
+          ]
+        },
+        {
+          "client": "Acumen Solutions (internal deployment team)",
+          "role": "Change Manager",
+          "start": "2019-05",
+          "end": "2019-06",
+          "priority": "normal",
+          "highlights": [
+            {
+              "text": "Resolved merge conflicts and deployed weekly updates for the internal deployment team."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "employer": "Guitar Center",
+      "role": "Lead Customer Sales Associate (manager on duty)",
+      "start": "2016-03",
+      "end": "2018-07",
+      "track": "non-it",
+      "highlights": [
+        {
+          "text": "Ran store operations as manager on duty, including staff supervision and customer escalations."
+        },
+        {
+          "text": "Trained employees on sales software and workplace tools."
+        },
+        {
+          "text": "Handled escalated customer service issues."
+        }
+      ],
+      "engagements": []
+    },
+    {
+      "employer": "In Home Recording Studio",
+      "role": "Owner / Engineer (freelance)",
+      "start": "2015-06",
+      "end": "2026-03",
+      "track": "non-it",
+      "highlights": [
+        {
+          "text": "Recorded and produced music for clients nationwide in Pro Tools."
+        }
+      ],
+      "engagements": []
+    },
+    {
+      "employer": "Central 8 Recording Studio",
+      "role": "Audio Engineer",
+      "start": "2010-08",
+      "end": "2016-01",
+      "track": "non-it",
+      "highlights": [
+        {
+          "text": "Recorded, mixed and mastered for multiple clients."
+        }
+      ],
+      "engagements": []
+    }
+  ],
+  "education": [
+    {
+      "school": "Kent State University (Stark campus)",
+      "degree": "Bachelor of Science",
+      "field": "Music, dual focus in Music Production and Audio Recording",
+      "start": "2008-09",
+      "end": "2012"
+    },
+    {
+      "school": "Tech Elevator",
+      "degree": "Certificate (14-week Java bootcamp)",
+      "field": null,
+      "start": "2018-09",
+      "end": "2018-12"
+    }
+  ],
+  "certifications": [
+    "Salesforce Certified Administrator",
+    "Salesforce Certified Development Lifecycle and Deployment Architect",
+    "Copado Certified Administrator",
+    "GitKraken Git Foundations"
+  ],
+  "skills": {
+    "devops": [
+      "GitHub Actions",
+      "CI/CD pipeline architecture",
+      "reusable workflows",
+      "composite actions",
+      "Jenkins",
+      "Bitbucket",
+      "Git",
+      "GitKraken",
+      "release management",
+      "sandbox management",
+      "secrets rotation"
+    ],
+    "salesforce": [
+      "Salesforce metadata management",
+      "SFDX CLI",
+      "Copado",
+      "OmniStudio",
+      "Agentforce",
+      "Data Cloud",
+      "MuleSoft integrations",
+      "SSO"
+    ],
+    "process": [
+      "Agile delivery",
+      "Jira traceability",
+      "SOPs and runbooks",
+      "CI/CD metrics reporting",
+      "training and mentoring"
+    ],
+    "ai": [
+      "AI-assisted development with Claude Code (architecture, test and CI requirements, review)"
+    ]
+  },
+  "projects": [
+    {
+      "slug": "portfolio-site",
+      "name": "This site",
+      "status": "in-progress",
+      "description": "This portfolio: an Astro site deployed to GitHub Pages through GitHub Actions, built from one career data file that also feeds my tailored resumes.",
+      "stack": [
+        "Astro"
+      ],
+      "devopsHighlights": [],
+      "liveUrl": null,
+      "repoUrl": null,
+      "repoNote": null,
+      "caseStudy": {
+        "problem": "I needed one place to show my work that stays in sync with my resume, without paying for hosting.",
+        "builtWith": "Astro, GitHub Actions, GitHub Pages, one career data file that also feeds my tailored resumes.",
+        "hardDecision": "Plain CSS and a small script for the terminal effect instead of a React component, so the page ships almost no JavaScript and loads fast.",
+        "result": "In progress."
+      }
+    },
+    {
+      "slug": "kaizen",
+      "name": "Kaizen",
+      "status": "live",
+      "description": "A calm, private iPhone app for journaling, habits, goals and time tracking, built on the idea of getting a little better every day.",
+      "stack": [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "PWA (installable, offline)",
+        "IndexedDB via Dexie",
+        "Python FastAPI receiver",
+        "Tailscale",
+        "Vitest",
+        "Playwright",
+        "GitHub Actions",
+        "GitHub Pages",
+        "Stable Diffusion XL (local) for artwork"
+      ],
+      "devopsHighlights": [
+        "Every push runs the web tests and the Python receiver tests in GitHub Actions; main deploys to GitHub Pages only after they pass.",
+        "Versioned database schema with fixture-based migration tests so no upgrade loses data.",
+        "Validated backup and restore in one transaction: a failed import changes nothing.",
+        "Private one-way sync to my laptop over Tailscale; the receiver listens only on localhost, checks identity, and never overwrites an older copy.",
+        "Playwright end-to-end tests on an iPhone-sized screen against the production build, including offline use."
+      ],
+      "liveUrl": "https://jmysterio.github.io/kaizen/",
+      "repoUrl": "https://github.com/jmysterio/kaizen",
+      "repoNote": null,
+      "caseStudy": {
+        "problem": "Ideas from books faded after I closed them; I wanted a calm daily place to practise habits, with my journal kept on my own devices.",
+        "builtWith": "React, TypeScript, Vite, IndexedDB via Dexie, a Python FastAPI receiver over Tailscale, Vitest, Playwright, GitHub Actions and Pages.",
+        "hardDecision": "No cloud backend and no accounts. Data lives on the phone and syncs one way to my laptop over my private network, which meant writing my own receiver, backup checks and migration tests instead of leaning on a hosted database.",
+        "result": "Live and in daily use; every push is tested before it deploys."
+      }
+    },
+    {
+      "slug": "xr-app",
+      "name": "XR Fieldbook",
+      "status": "in-progress",
+      "description": "A private trip, photo and story journal for my motorcycle rides, growing toward an AI-assisted creator studio for my XploreR150 channel.",
+      "stack": [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "PostgreSQL 18",
+        "Drizzle ORM",
+        "Tailwind CSS",
+        "Vitest",
+        "Playwright",
+        "GitHub Actions"
+      ],
+      "devopsHighlights": [
+        "CI spins up a PostgreSQL 18 service container, runs migrations, lint, typecheck, unit, integration and browser tests, then builds.",
+        "Architecture decision records for the operating model, database and auth.",
+        "Local-first on my laptop for a $0-5/month budget; Postgres bound to localhost only, firewall rules limited to the private network.",
+        "Single-owner login with hashed session tokens, cross-site request checks and lockout after 5 wrong passwords."
+      ],
+      "liveUrl": null,
+      "repoUrl": null,
+      "repoNote": "Repo private while in development; code walkthrough available on request.",
+      "caseStudy": {
+        "problem": "Planning weekly motorcycle rides and turning photos into posts took too long, and my notes were scattered.",
+        "builtWith": "Next.js, TypeScript, PostgreSQL, Drizzle ORM, Vitest, Playwright, GitHub Actions with a Postgres service container.",
+        "hardDecision": "PostgreSQL over the simpler SQLite option: more setup on a Windows laptop, but room to grow into semantic search and the database employers ask for. Recorded as an architecture decision record.",
+        "result": "In progress: login, trips and destinations are built and tested."
+      }
+    }
+  ],
+  "files": {
+    "resumePdf": "jordan-tetzel-resume.pdf",
+    "photos": [
+      "photo-primary.jpg",
+      "photo-secondary.jpg"
+    ]
+  }
+}
