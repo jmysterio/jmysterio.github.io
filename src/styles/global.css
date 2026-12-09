@@ -241,6 +241,19 @@ main {
   padding: 0.15em 0.7em;
 }
 
+/* Reduced motion: nothing animates, including page crossfades and the typing cursor. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 /* Missing data stays visible until public.json fills it in */
 .todo {
   font-family: var(--mono);

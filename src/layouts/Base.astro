@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import { site } from '../data/site';
 import resumeUrl from '../data/jordan-tetzel-resume.pdf?url';
@@ -40,6 +41,8 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     <meta name="theme-color" content="#0d1117" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
+    <!-- Crossfades between pages without a full reload; Astro skips the animation under reduced motion. -->
+    <ClientRouter />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
