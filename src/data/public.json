@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08",
+  "generated": "2026-12-09",
   "person": {
     "name": "Jordan Tetzel",
     "headline": "DevOps Lead / Release Manager",
@@ -283,17 +283,24 @@
       "status": "in-progress",
       "description": "This portfolio: an Astro site deployed to GitHub Pages through GitHub Actions, built from one career data file that also feeds my tailored resumes.",
       "stack": [
-        "Astro"
+        "Astro",
+        "GitHub Actions",
+        "GitHub Pages",
+        "Node export script",
+        "JSON Schema",
+        "Playwright",
+        "gitleaks",
+        "Claude Code hooks"
       ],
       "devopsHighlights": [],
       "liveUrl": null,
       "repoUrl": null,
       "repoNote": null,
       "caseStudy": {
-        "problem": "I needed one place to show my work that stays in sync with my resume, without paying for hosting.",
-        "builtWith": "Astro, GitHub Actions, GitHub Pages, one career data file that also feeds my tailored resumes.",
-        "hardDecision": "Plain CSS and a small script for the terminal effect instead of a React component, so the page ships almost no JavaScript and loads fast.",
-        "result": "In progress."
+        "problem": "I wanted one place to show my work that stays in sync with my resume, built by AI, without my private career notes ever leaking into a public repo.",
+        "builtWith": "Astro, GitHub Actions, GitHub Pages, a Node export script with a JSON Schema, Playwright tests, gitleaks, and Claude Code with guard hooks.",
+        "hardDecision": "Privacy by design instead of trust. My private career file never enters the repo: an export script keeps only allowlisted fields, checks them against a schema, and blocks phone numbers, file paths and hidden entries before anything is written. Claude Code builds the site, but hooks in my user-level settings stop it from reading my private folder, pushing, or editing its own guardrails and tests.",
+        "result": "In progress. The private working repo, export pipeline and 27 passing guard-hook tests are in place."
       }
     },
     {
@@ -329,8 +336,8 @@
       "caseStudy": {
         "problem": "Ideas from books faded after I closed them; I wanted a calm daily place to practise habits, with my journal kept on my own devices.",
         "builtWith": "React, TypeScript, Vite, IndexedDB via Dexie, a Python FastAPI receiver over Tailscale, Vitest, Playwright, GitHub Actions and Pages.",
-        "hardDecision": "No cloud backend and no accounts. Data lives on the phone and syncs one way to my laptop over my private network, which meant writing my own receiver, backup checks and migration tests instead of leaning on a hosted database.",
-        "result": "Live and in daily use; every push is tested before it deploys."
+        "hardDecision": "No cloud backend and no accounts. My journal stays on my phone and syncs one way to my laptop. Instead of standing up my own virtual machine to receive the backups, I chose Tailscale to build a private network between my phone and laptop, which was new to me and a big part of what I learned. That also meant writing my own receiver, backup checks and migration tests instead of leaning on a hosted database.",
+        "result": "Live, and I use it every day. Every push is tested before it deploys."
       }
     },
     {
@@ -359,7 +366,7 @@
       "repoUrl": null,
       "repoNote": "Repo private while in development; code walkthrough available on request.",
       "caseStudy": {
-        "problem": "Planning weekly motorcycle rides and turning photos into posts took too long, and my notes were scattered.",
+        "problem": "I'm starting a motorcycle travel channel next summer. I want my rides planned ahead of time, with each trip's stops, route notes and details ready, so making posts is easy once riding season starts. The plan is for the app to also help draft the posts for Instagram, TikTok and YouTube.",
         "builtWith": "Next.js, TypeScript, PostgreSQL, Drizzle ORM, Vitest, Playwright, GitHub Actions with a Postgres service container.",
         "hardDecision": "PostgreSQL over the simpler SQLite option: more setup on a Windows laptop, but room to grow into semantic search and the database employers ask for. Recorded as an architecture decision record.",
         "result": "In progress: login, trips and destinations are built and tested."
