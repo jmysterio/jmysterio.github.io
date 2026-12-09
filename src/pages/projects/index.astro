@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectLinks from '../../components/ProjectLinks.astro';
+import { site, statusLabel } from '../../data/site';
+
+// Order comes from public.json: this site, then Kaizen, then XR Fieldbook.
+const { projects } = site;
+---
+
+<Base title="Projects" description={`Projects by ${site.person.name}: ${projects.map((p) => p.name).join(', ')}.`}>
+  <h1>Projects</h1>
+  <ul class="cards">
+    {
+      projects.map((p) => (
+        <li class="card">
+          <div class="card-head">
+            <h2>
+              <a href={`/projects/${p.slug}/`}>{p.name}</a>
+            </h2>
+            <span class={`badge ${p.status}`}>{statusLabel[p.status]}</span>
+          </div>
+          <p>{p.description}</p>
+          <ul class="tags" aria-label="Stack">
+            {p.stack.map((s) => (
+              <li>{s}</li>
+            ))}
+          </ul>
+          <h3>DevOps highlights</h3>
+          {p.devopsHighlights.length ? (
+            <ul class="highlights">
+              {p.devopsHighlights.map((h) => (
+                <li>{h}</li>
+              ))}
+            </ul>
+          ) : (
+            <p class="todo">TODO: add devopsHighlights for "{p.slug}" in public.json</p>
+          )}
+          <ProjectLinks project={p} />
+          <p class="more">
+            <a href={`/projects/${p.slug}/`}>
+              Read the case study<span aria-hidden="true"> →</span>
+            </a>
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  .cards {
+    display: grid;
+    gap: 1.25rem;
+    list-style: none;
+    padding: 0;
+  }
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+  h3 {
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 1.25rem 0 0.5rem;
+  }
+  .highlights {
+    padding-left: 1.25rem;
+  }
+  .highlights li + li {
+    margin-top: 0.35rem;
+  }
+  .more {
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    margin: 0;
+  }
+  .more a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

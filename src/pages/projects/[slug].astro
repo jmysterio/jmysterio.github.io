@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectLinks from '../../components/ProjectLinks.astro';
+import { site, statusLabel, type Project } from '../../data/site';
+
+export function getStaticPaths() {
+  return site.projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project: p } = Astro.props as { project: Project };
+const sections = [
+  ['Problem', p.caseStudy.problem],
+  ['Built with', p.caseStudy.builtWith],
+  ['Hard decision', p.caseStudy.hardDecision],
+  ['Result', p.caseStudy.result],
+];
+---
+
+<Base title={p.name} description={p.description}>
+  <p class="crumb"><a href="/projects/">projects</a> / {p.slug}</p>
+  <h1>{p.name}</h1>
+  <p><span class={`badge ${p.status}`}>{statusLabel[p.status]}</span></p>
+  <p class="lead">{p.description}</p>
+  <ul class="tags" aria-label="Stack">
+    {p.stack.map((s) => <li>{s}</li>)}
+  </ul>
+  <ProjectLinks project={p} />
+  {
+    sections.map(([heading, body]) => (
+      <section>
+        <h2>{heading}</h2>
+        <p>{body}</p>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  .crumb {
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .crumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .lead {
+    font-size: 1.125rem;
+  }
+  section p {
+    max-width: 65ch;
+  }
+</style>
