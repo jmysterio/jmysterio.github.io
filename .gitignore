@@ -26,3 +26,6 @@ pnpm-debug.log*
 # playwright
 test-results/
 playwright-report/
+
+# private build notes (kept in Input Data, never committed)
+notes/
