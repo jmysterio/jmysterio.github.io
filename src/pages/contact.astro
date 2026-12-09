@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 
 const { person } = site;
-const show = (url: string) => url.replace(/^https:\/\//, '').replace(/\/$/, '');
+const show = (url: string) => url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
 const channels = [
   ['Email', `mailto:${person.email}`, person.email],
   ['LinkedIn', person.links.linkedin, show(person.links.linkedin)],
@@ -81,7 +81,7 @@ const channels = [
   .channels dd {
     margin: 0;
     font-family: var(--mono);
-    font-size: 1.25rem;
+    font-size: 1.125rem;
   }
   .channels a {
     display: inline-flex;

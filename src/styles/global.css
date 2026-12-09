@@ -27,7 +27,13 @@
 html {
   background: var(--bg);
   color: var(--text);
+  caret-color: var(--link);
+  scrollbar-color: var(--border) var(--bg);
   -webkit-text-size-adjust: 100%;
+}
+::selection {
+  background: rgb(56 139 253 / 0.4);
+  color: var(--heading);
 }
 
 body {
@@ -64,6 +70,10 @@ h4 {
 p,
 ul {
   margin: 0 0 1rem;
+}
+p,
+li {
+  max-width: 70ch;
 }
 
 a {
@@ -132,10 +142,18 @@ img {
   flex-wrap: wrap;
   gap: 0 0.25rem;
   list-style: none;
-  margin: 0;
+  margin: 0 0 0 -0.5rem; /* lines the link text up with the name above */
   padding: 0;
   font-family: var(--mono);
   font-size: 0.9375rem;
+}
+@media (max-width: 30rem) {
+  /* Six links wrap 4 + 2 on a phone; an even 3 x 2 grid reads cleaner. */
+  .menu {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+  }
 }
 .menu a,
 .menu a:visited {

@@ -12,18 +12,14 @@ const { liveUrl, repoUrl, repoNote, slug } = Astro.props.project;
   {
     liveUrl && (
       <li>
-        <a href={liveUrl}>
-          Live site<span aria-hidden="true"> ↗</span>
-        </a>
+        <a href={liveUrl}>Live site</a>
       </li>
     )
   }
   {
     repoUrl ? (
       <li>
-        <a href={repoUrl}>
-          Source on GitHub<span aria-hidden="true"> ↗</span>
-        </a>
+        <a href={repoUrl}>Source on GitHub</a>
       </li>
     ) : repoNote ? (
       <li class="muted">{repoNote}</li>

@@ -37,9 +37,7 @@ const { projects } = site;
           )}
           <ProjectLinks project={p} />
           <p class="more">
-            <a href={`/projects/${p.slug}/`}>
-              Read the case study<span aria-hidden="true"> →</span>
-            </a>
+            <a href={`/projects/${p.slug}/`}>Read the case study</a>
           </p>
         </li>
       ))
@@ -53,6 +51,9 @@ const { projects } = site;
     gap: 1.25rem;
     list-style: none;
     padding: 0;
+  }
+  .cards > li {
+    max-width: none; /* cards fill the column; the text inside keeps its line length */
   }
   .card-head {
     display: flex;
@@ -73,6 +74,7 @@ const { projects } = site;
     margin: 1.25rem 0 0.5rem;
   }
   .highlights {
+    list-style: disc;
     padding-left: 1.25rem;
   }
   .highlights li + li {
