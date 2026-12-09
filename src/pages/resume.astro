@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkHistory from '../components/WorkHistory.astro';
+import Credentials from '../components/Credentials.astro';
+import { site } from '../data/site';
+
+const { person } = site;
+---
+
+<Base title="Resume" description={`Resume of ${person.name}, ${person.headline}.`}>
+  <h1>{person.name}</h1>
+  <p class="headline">{person.headline}</p>
+  <ul class="inline-list contact">
+    <li>{person.location} · Open to {person.workPreference.toLowerCase()}</li>
+    <li><a href={`mailto:${person.email}`}>{person.email}</a></li>
+    <li><a href={person.links.linkedin}>LinkedIn</a></li>
+    <li><a href={person.links.github}>GitHub</a></li>
+  </ul>
+  <section>
+    <h2>Summary</h2>
+    <p>{person.summary}</p>
+  </section>
+  <section>
+    <h2>Experience</h2>
+    <WorkHistory level={3} />
+  </section>
+  <Credentials />
+</Base>
+
+<style>
+  .headline {
+    font-family: var(--mono);
+    font-size: 1.125rem;
+    margin-bottom: 0.5rem;
+  }
+  .contact {
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+</style>
