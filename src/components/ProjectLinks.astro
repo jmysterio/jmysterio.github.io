@@ -1,0 +1,43 @@
+---
+import type { Project } from '../data/site';
+
+interface Props {
+  project: Project;
+}
+
+const { liveUrl, repoUrl, repoNote, slug } = Astro.props.project;
+---
+
+<ul class="inline-list project-links">
+  {
+    liveUrl && (
+      <li>
+        <a href={liveUrl}>Live site</a>
+      </li>
+    )
+  }
+  {
+    repoUrl ? (
+      <li>
+        <a href={repoUrl}>Source on GitHub</a>
+      </li>
+    ) : repoNote ? (
+      <li class="muted">{repoNote}</li>
+    ) : (
+      <li class="todo">TODO: add repoUrl or repoNote for "{slug}" in public.json</li>
+    )
+  }
+</ul>
+
+<style>
+  .project-links {
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    margin-top: 1rem;
+  }
+  .project-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

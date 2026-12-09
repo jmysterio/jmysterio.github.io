@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Credentials from '../components/Credentials.astro';
+import { site } from '../data/site';
+import photoPrimary from '../data/photo-primary.jpg';
+import photoSecondary from '../data/photo-secondary.jpg';
+
+const { person } = site;
+const sizes = '(min-width: 40rem) 17rem, 45vw';
+---
+
+<Base title="About" description={person.summary}>
+  <h1>About</h1>
+  <div class="photos">
+    <Image
+      src={photoPrimary}
+      alt={`Black-and-white portrait of ${person.name} outdoors.`}
+      widths={[340, 680]}
+      sizes={sizes}
+      loading="eager"
+    />
+    <Image
+      src={photoSecondary}
+      alt={`${person.name} in a beanie and glasses, looking out an airplane window.`}
+      widths={[340, 680]}
+      sizes={sizes}
+      loading="eager"
+    />
+  </div>
+  <p class="lead">{person.summary}</p>
+  <p class="muted">{person.location} · Open to {person.workPreference.toLowerCase()}</p>
+  <Credentials />
+</Base>
+
+<style>
+  .photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    max-width: 35rem;
+    margin-bottom: 2rem;
+  }
+  .photos img {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  .lead {
+    font-size: 1.125rem;
+  }
+</style>

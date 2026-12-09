@@ -1,0 +1,79 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import { site } from '../data/site';
+import resumeUrl from '../data/jordan-tetzel-resume.pdf?url';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { person, files } = site;
+const { title, description = person.summary } = Astro.props;
+const fullTitle = title ? `${title} · ${person.name}` : `${person.name} · ${person.headline}`;
+// shortcut: relative og:image until the deploy URL is known; set `site` in astro.config to make it absolute.
+const ogImage = Astro.site ? new URL('/og-image.png', Astro.site).href : '/og-image.png';
+
+const menu = [
+  ['Home', '/'],
+  ['Projects', '/projects/'],
+  ['Experience', '/experience/'],
+  ['About', '/about/'],
+  ['Resume', '/resume/'],
+  ['Contact', '/contact/'],
+];
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="theme-color" content="#0d1117" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <!-- Crossfades between pages without a full reload; Astro skips the animation under reduced motion. -->
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="bar wrap">
+        <a class="brand" href="/">{person.name}</a>
+        <a class="button" href={resumeUrl} download={files.resumePdf}>Download resume</a>
+      </div>
+      <nav aria-label="Main" class="wrap">
+        <ul class="menu">
+          {
+            menu.map(([label, href]) => (
+              <li>
+                <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </header>
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer wrap">
+      <ul class="inline-list">
+        <li><a href={`mailto:${person.email}`}>{person.email}</a></li>
+        <li><a href={person.links.linkedin}>LinkedIn</a></li>
+        <li><a href={person.links.github}>GitHub</a></li>
+      </ul>
+    </footer>
+  </body>
+</html>

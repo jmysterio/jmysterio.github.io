@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkHistory from '../components/WorkHistory.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Experience" description={`Work history of ${site.person.name}, ${site.person.headline}.`}>
+  <h1>Experience</h1>
+  <WorkHistory />
+</Base>

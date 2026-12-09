@@ -1,0 +1,152 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+const { person } = site;
+const show = (url: string) => url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
+const channels = [
+  ['Email', `mailto:${person.email}`, person.email],
+  ['LinkedIn', person.links.linkedin, show(person.links.linkedin)],
+  ['GitHub', person.links.github, show(person.links.github)],
+];
+---
+
+<Base title="Contact" description={`Contact ${person.name} by email, LinkedIn, GitHub or the form on this page.`}>
+  <h1>Contact</h1>
+  <dl class="channels">
+    {
+      channels.map(([label, href, text]) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>
+            <a href={href}>{text}</a>
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <h2>Send a message</h2>
+  <form id="contact-form" action="https://formspree.io/f/mjyrkjol" method="POST">
+    <div class="field">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" autocomplete="name" required data-fs-field aria-describedby="name-error" />
+      <span id="name-error" data-fs-error="name"></span>
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required data-fs-field aria-describedby="email-error" />
+      <span id="email-error" data-fs-error="email"></span>
+    </div>
+    <div class="field">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="6" required data-fs-field aria-describedby="message-error"></textarea>
+      <span id="message-error" data-fs-error="message"></span>
+    </div>
+    <!-- Honeypot: hidden from people, filled in by bots, rejected by Formspree. -->
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display: none" />
+    <div data-fs-error role="alert"></div>
+    <div data-fs-success role="status">Thanks, your message was sent.</div>
+    <button type="submit" class="button" data-fs-submit-btn>Send message</button>
+  </form>
+</Base>
+
+<script>
+  // The package's "browser" field sends Vite to its script-tag build, which has no exports; use its ES module build.
+  import { initForm } from '@formspree/ajax/dist/index.mjs';
+
+  // The page router swaps pages without reloading, so wire the form each time the contact page appears.
+  let form: { destroy(): void } | undefined;
+  document.addEventListener('astro:page-load', () => {
+    form?.destroy();
+    form = undefined;
+    const el = document.querySelector<HTMLFormElement>('#contact-form');
+    if (el) form = initForm({ formElement: el, formId: 'mjyrkjol', useDefaultStyles: false });
+  });
+</script>
+
+<style>
+  .channels {
+    display: grid;
+    gap: 1rem;
+    margin: 0 0 2.5rem;
+  }
+  .channels dt {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .channels dd {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 1.125rem;
+  }
+  .channels a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  form {
+    max-width: 36rem;
+  }
+  .field {
+    margin-bottom: 1.25rem;
+  }
+  label {
+    display: block;
+    font-family: var(--mono);
+    font-weight: 600;
+    color: var(--heading);
+    margin-bottom: 0.35rem;
+  }
+  input,
+  textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.625rem 0.75rem;
+    font: inherit;
+    color: var(--text);
+    background: var(--bg-inset);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  textarea {
+    resize: vertical;
+  }
+  [aria-invalid='true'] {
+    border-color: #f85149;
+  }
+  [data-fs-error],
+  [data-fs-success] {
+    display: none;
+  }
+  [data-fs-active] {
+    display: block;
+  }
+  [data-fs-error]:not([data-fs-error='']) {
+    color: #ff7b72;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+  }
+  [data-fs-error=''],
+  [data-fs-success] {
+    padding: 0.75rem 1rem;
+    border: 1px solid;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+  }
+  [data-fs-error=''] {
+    color: #ff7b72;
+    background: rgb(248 81 73 / 0.1);
+  }
+  [data-fs-success] {
+    color: var(--green);
+    background: rgb(46 160 67 / 0.15);
+  }
+  button:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+</style>

@@ -1,0 +1,98 @@
+---
+import { site, dateRange, newestFirst } from '../data/site';
+
+interface Props {
+  // Heading level for employers; engagements sit one level below.
+  level?: 2 | 3;
+}
+
+const { level = 2 } = Astro.props;
+const Job = `h${level}` as 'h2' | 'h3';
+const Sub = `h${level + 1}` as 'h3' | 'h4';
+const jobs = newestFirst(site.experience);
+const it = jobs.filter((j) => j.track === 'it');
+const earlier = jobs.filter((j) => j.track === 'non-it');
+---
+
+{
+  it.map((job) => (
+    <article class="job">
+      <Job>{job.employer}</Job>
+      <p class="meta">
+        {job.role} · {dateRange(job.start, job.end)}
+      </p>
+      {job.highlights.length > 0 && (
+        <ul>
+          {job.highlights.map((h) => (
+            <li>{h.text}</li>
+          ))}
+        </ul>
+      )}
+      {newestFirst(job.engagements).map((e) => (
+        <section class="engagement">
+          <Sub>{e.client}</Sub>
+          <p class="meta">
+            {e.role} · {dateRange(e.start, e.end)}
+          </p>
+          <ul>
+            {e.highlights.map((h) => (
+              <li>{h.text}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </article>
+  ))
+}
+{
+  earlier.length > 0 && (
+    <section class="earlier">
+      <Job>Earlier</Job>
+      <ul>
+        {earlier.map((job) => (
+          <li>
+            <strong>{job.role}</strong>, {job.employer}
+            <span class="meta"> · {dateRange(job.start, job.end)}</span>
+            <br />
+            {job.highlights.map((h) => h.text).join(' ')}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  .meta {
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+  h2 + .meta,
+  h3 + .meta,
+  h4 + .meta {
+    margin-top: -0.25rem;
+  }
+  .engagement {
+    border-left: 2px solid var(--border);
+    padding-left: 1rem;
+    margin: 1.5rem 0 0 0.25rem;
+  }
+  .engagement :is(h3, h4) {
+    margin-top: 0;
+  }
+  ul {
+    padding-left: 1.25rem;
+  }
+  li + li {
+    margin-top: 0.35rem;
+  }
+  .earlier ul {
+    list-style: none;
+    padding: 0;
+  }
+  .earlier li + li {
+    margin-top: 1rem;
+  }
+</style>
